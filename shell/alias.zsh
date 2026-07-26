@@ -16,3 +16,4 @@ alias rd="rm -rf"
 alias ..="cd .."
 
 [ -n "$(command -v nvim)" ] && alias vim="nvim"
+

@@ -7,3 +7,10 @@ iterm2/*
 configstore/*
 
 */lazy-lock.json
+
+# Local install dry-runs and the marker written into ~/.cursor/skills copies.
+ai-tooling/.install-test.*/
+.synced-from-ai-tooling
+
+# Generated Grok Build CLI cache. cli-config.json stays trackable.
+cursor/statsig-cache.json

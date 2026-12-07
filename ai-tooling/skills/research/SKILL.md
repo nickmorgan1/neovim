@@ -14,6 +14,7 @@ Choose the primary source that owns the truth for the claim you are checking:
 - **System behavior** (how something works, edge cases, defaults, validation, error paths): read source code, configs, schemas, and tests first; treat documentation as secondary. When code and docs disagree, report what the code does and flag the doc drift.
 - **Frequency, volume, or runtime behavior** ("how often does this happen", error rates, latency, recent occurrences): query live observability metrics and production logs first; treat warehouse tables, BI dashboards, and derived aggregates as secondary because ETL pipelines lag, filter, or reshape events.
 - **External APIs, standards, or policies**: use the canonical, current primary specification or official documentation—not blog posts, chat threads, or third-party summaries.
+- **Non-engineering claims** (product, market, operational, or customer questions): inspect raw datasets, original filings/specs, contracts, or primary user/customer artifacts before relying on summaries or decks.
 
 If a secondary source (a Slack thread, ticket, wiki page, or earlier note) points to an answer, follow it to the owning primary source and cite that instead. When the primary source is inaccessible, state the claim as unverified from primary source and note what could not be inspected.
 

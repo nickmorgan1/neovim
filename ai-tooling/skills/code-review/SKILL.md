@@ -21,7 +21,7 @@ Review a bounded code change and report only verified, actionable findings. Keep
    - **Security (conditional):** Run when the diff touches auth, trust boundaries, input parsing, secrets, persistence, external calls, or financial/state-critical logic—or when requested.
    - **Standards & design:** Hard violations of documented repo standards, plus heuristic smells (duplicated logic, feature envy, primitive obsession, shotgun surgery, speculative generality) framed as judgment calls.
 5. **Verify and filter.** Re-check every candidate against callers and tests. Drop speculation, style preferences, duplicates, tool-enforced issues, and untouched legacy debt unless the patch worsens or depends on it.
-6. **Report by axis.** Never collapse axes into one ranked list. For repeatable defect classes, note the deterministic check (lint rule, type, test, or import boundary) that would prevent them permanently.
+6. **Report by axis.** Never collapse axes into one ranked list. For repeatable defects, recommend prevention in order: structure or boundary, types or lint, a regression test proven to fail on old code, then a skill or written rule last.
 
 ## Severity and confidence
 
@@ -39,7 +39,7 @@ Keep **severity** (impact) separate from **confidence** (evidence):
 ## Requirements & Correctness
 - **[<severity> | <confidence>] <title>** — `<path:line>`
   <Evidence and concrete impact.>
-  **Fix:** <smallest change; add deterministic gate suggestion if repeatable>
+  **Fix:** <smallest change; if repeatable, recommend prevention in order: structure/boundary -> types/lint -> regression test proven to fail on old code -> skill or rule last>
 
 ## Security <!-- omit if not applicable -->
 ## Reliability & Tests

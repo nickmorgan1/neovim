@@ -13,9 +13,9 @@ Review a bounded code change and report only verified, actionable findings. Keep
 2. **Gather inputs.**
    - **Spec:** Check PR description, commits, linked tickets, or `docs/` / `specs/`. Without a spec, flag ambiguity as a question rather than inventing requirements.
    - **Repo standards:** Read `AGENTS.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md`, and linter configs. Documented standards override heuristics; skip anything CI already enforces.
-   - **Deterministic gates:** Note lint, typecheck, test, and project `verify-*` results (or what did not run) so review focuses strictly on what tools cannot decide.
+   - **Deterministic gates:** Note lint, typecheck, test, and project `verify-*` results (or what did not run) so review focuses on what tools cannot decide.
 3. **Trace in context.** Read the diff first, then trace changed behavior into direct callers, error paths, data flows, and tests.
-4. **Run disjoint review lenses.** On non-trivial diffs, run lenses in parallel with a fresh reviewer context when supported; otherwise run sequentially:
+4. **Cover each review lens.** Review in a fresh reviewer context when the host supports one, because a reviewer that has seen the author's reasoning tends to accept it. One fresh reviewer covers all lenses by default. Split lenses across several reviewers only when the diff is too large for one context, because each extra reviewer re-reads the same diff:
    - **Requirements & correctness:** Missing/partial requirements, scope creep, logic bugs, broken invariants, edge cases, regressions.
    - **Reliability & tests:** Unhandled error paths, compatibility breaks, and whether tests exercise the changed behavior.
    - **Security (conditional):** Run when the diff touches auth, trust boundaries, input parsing, secrets, persistence, external calls, or financial/state-critical logic—or when requested.

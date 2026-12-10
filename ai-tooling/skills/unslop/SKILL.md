@@ -42,7 +42,7 @@ Structural habits persist across models and matter more than word lists. Fix **T
 
 1. **Read the whole draft** before changing anything; repetition, rhythm, and staging tells show up across paragraphs.
 2. **Rewrite the flagged passages directly** instead of word-swapping one phrase at a time. Leave strong, clear human sentences untouched.
-3. **Self-check the output:** Verify no facts, numbers, citations, or constraints were dropped, and scan once more for the tells that most often survive a rewrite (not-X-but-Y contrasts, mic-drop closers, forced triads, em-dash clusters, and bold-colon lists).
+3. **Done when** every fact, number, citation, and constraint from the draft is still present, and none of the tells that most often survive a rewrite remain: not-X-but-Y contrasts, mic-drop closers, forced triads, em-dash clusters, and bold-colon lists.
 
 ## Gotchas
 

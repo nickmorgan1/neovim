@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Code review for a PR, branch, commit range, or local diff. Use when asked to review or check code changes. Not for implementing fixes, whole-repo audits (architecture-scan), or verification skills (create-verification-skill).
+description: Code review for a PR, branch, commit range, or local diff. Use when asked to review or check code changes. Not for adversarial proof-by-run reviews (interrogate), downstream safety proofs (blast-radius), whole-repo audits (architecture-scan), or implementing fixes.
 ---
 
 # Code Review
@@ -20,8 +20,8 @@ Review a bounded code change and report only verified, actionable findings. Keep
    - **Reliability & tests:** Unhandled error paths, compatibility breaks, and whether tests exercise the changed behavior.
    - **Security (conditional):** Run when the diff touches auth, trust boundaries, input parsing, secrets, persistence, external calls, or financial/state-critical logic—or when requested.
    - **Standards & design:** Hard violations of documented repo standards, plus heuristic smells (duplicated logic, feature envy, primitive obsession, shotgun surgery, speculative generality) framed as judgment calls.
-5. **Verify and filter.** Re-check every candidate against callers and tests. Drop speculation, style preferences, duplicates, tool-enforced issues, and untouched legacy debt unless the patch worsens or depends on it.
-6. **Report by axis.** Never collapse axes into one ranked list. For repeatable defects, recommend prevention in order: structure or boundary, types or lint, a regression test proven to fail on old code, then a skill or written rule last.
+5. **Verify and filter.** Re-check every candidate against callers and tests. For `high` or `critical` correctness or security findings, attempt a minimal repro command or targeted test when cheap, and tag the finding `reproduced` or `static inspection`. Drop speculation, style preferences, duplicates, tool-enforced issues, and untouched legacy debt unless the patch worsens or depends on it.
+6. **Report by axis.** Never collapse axes into one ranked list. For repeatable defects, recommend prevention in order: structure or boundary, types or lint, a regression test proven to fail on old code, then a skill or written rule last. Done when every reported finding cites `path:line`, mechanism, and proof level (`reproduced` or `static inspection`), and every checked axis is accounted for.
 
 ## Severity and confidence
 
@@ -37,7 +37,7 @@ Keep **severity** (impact) separate from **confidence** (evidence):
 **Scope:** <base..head, file count> | **Spec:** <source or "none"> | **Gates:** <lint/type/test/verify or "not run"> | **Limits:** <uninspected context>
 
 ## Requirements & Correctness
-- **[<severity> | <confidence>] <title>** — `<path:line>`
+- **[<severity> | <confidence> | reproduced|static] <title>** — `<path:line>`
   <Evidence and concrete impact.>
   **Fix:** <smallest change; for repeatable defects, add prevention from step 6>
 

@@ -1,6 +1,7 @@
 ---
 name: create-verification-skill
-description: Project-local verification skill builder. Use when setting up a reusable feature QA playbook or property/invariant check harness for a repo. Not for reviewing diffs (code-review), architecture audits (architecture-scan), or one-off tests.
+description: Build or maintain a project-local verification skill (`verify-*`) for feature QA or invariant checks.
+disable-model-invocation: true
 ---
 
 # Create Verification Skill
@@ -33,6 +34,13 @@ Place the generated skill in the repo's existing local skills directory (`.pi/sk
 1. **Pick one high-risk property** where bugs are costly and example-based tests miss edge cases.
 2. **Write `<skills-dir>/verify-<property>/SKILL.md`** with: concrete run commands and paths, covered files/functions + current commit hash (for drift detection), and plain-language property, bounds, assumptions, and uncovered gaps.
 3. **Prove sensitivity.** Introduce a deliberate scratch bug that violates the property, run the skill to confirm it fails with a clear counterexample, then revert the scratch change and re-run to confirm it passes. Leave product code untouched.
+
+## Maintain an existing verification skill
+
+When updating an existing `verify-*` skill after code or UI changes:
+1. **Diff against reality.** Read the skill and each `features/*.md` against current source/routes (fan out read-only readers per feature doc when the host supports it) to find stale commands, selectors, or journeys.
+2. **Run one live pass.** Execute the skill end-to-end from a clean state to catch runtime drift static reads miss.
+3. **Scope edits tightly.** Edit only files inside the `verify-*` skill directory; never touch product code. Report the outcome as `clean`, `changed` (with what was updated), or `blocked` (with what could not be verified).
 
 ## Report contract (embed in generated skill)
 

@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Reviews a Git diff, branch, or PR against requirements, repo standards, correctness, security, and maintainability, returning verified findings by axis. Use when asked to review code, a PR, or a commit range. Not for implementing fixes, whole-repo audits (architecture-scan), or creating verification skills (create-verification-skill).
+description: Code review for a PR, branch, commit range, or local diff. Use when asked to review or check code changes. Not for implementing fixes, whole-repo audits (architecture-scan), or verification skills (create-verification-skill).
 ---
 
 # Code Review
@@ -13,9 +13,9 @@ Review a bounded code change and report only verified, actionable findings. Keep
 2. **Gather inputs.**
    - **Spec:** Check PR description, commits, linked tickets, or `docs/` / `specs/`. Without a spec, flag ambiguity as a question rather than inventing requirements.
    - **Repo standards:** Read `AGENTS.md`, `CODING_STANDARDS.md`, `CONTRIBUTING.md`, and linter configs. Documented standards override heuristics; skip anything CI already enforces.
-   - **Deterministic gates:** Note lint, typecheck, test, and project `verify-*` results (or what did not run) so review focuses strictly on what tools cannot decide.
+   - **Deterministic gates:** Note lint, typecheck, test, and project `verify-*` results (or what did not run) so review focuses on what tools cannot decide.
 3. **Trace in context.** Read the diff first, then trace changed behavior into direct callers, error paths, data flows, and tests.
-4. **Run disjoint review lenses.** On non-trivial diffs, run lenses in parallel with a fresh reviewer context when supported; otherwise run sequentially:
+4. **Cover each review lens.** Review in a fresh reviewer context when the host supports one, because a reviewer that has seen the author's reasoning tends to accept it. One fresh reviewer covers all lenses by default. Split lenses across several reviewers only when the diff is too large for one context, because each extra reviewer re-reads the same diff:
    - **Requirements & correctness:** Missing/partial requirements, scope creep, logic bugs, broken invariants, edge cases, regressions.
    - **Reliability & tests:** Unhandled error paths, compatibility breaks, and whether tests exercise the changed behavior.
    - **Security (conditional):** Run when the diff touches auth, trust boundaries, input parsing, secrets, persistence, external calls, or financial/state-critical logic—or when requested.
@@ -39,7 +39,7 @@ Keep **severity** (impact) separate from **confidence** (evidence):
 ## Requirements & Correctness
 - **[<severity> | <confidence>] <title>** — `<path:line>`
   <Evidence and concrete impact.>
-  **Fix:** <smallest change; if repeatable, recommend prevention in order: structure/boundary -> types/lint -> regression test proven to fail on old code -> skill or rule last>
+  **Fix:** <smallest change; for repeatable defects, add prevention from step 6>
 
 ## Security <!-- omit if not applicable -->
 ## Reliability & Tests
@@ -49,7 +49,7 @@ Keep **severity** (impact) separate from **confidence** (evidence):
 - Requirements & Correctness / Security / Reliability & Tests / Standards & Design: <counts and worst issue per axis>
 ```
 
-Write `None.` for any axis with no verified findings rather than inventing nits.
+For small diffs with 0–2 findings, report them directly without empty template sections; for full multi-axis reviews, write `None.` for any axis with no verified findings rather than inventing nits.
 
 ## Gotchas
 

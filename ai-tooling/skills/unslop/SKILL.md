@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Audits or edits existing prose to remove AI-generated writing patterns ("slop") while preserving facts, voice, and literal formatting. Use when asked to unslop, humanize, de-AI, strip AI tells, make a draft sound less like an LLM, or check whether text reads as AI-written. Do not use for drafting new technical docs, PRs, or emails from scratch (use writing), authoring SKILL.md or AGENTS.md files, or rewriting product UI copy.
+description: AI-slop cleanup for existing prose. Use when asked to unslop, humanize, strip AI tells, or check if a draft reads as AI-written. Not for drafting from scratch (writing), agent docs (writing-for-agents), or product UI copy.
 ---
 
 Remove AI-generated writing patterns from an existing draft without changing its facts or flattening the author's voice.
@@ -42,7 +42,7 @@ Structural habits persist across models and matter more than word lists. Fix **T
 
 1. **Read the whole draft** before changing anything; repetition, rhythm, and staging tells show up across paragraphs.
 2. **Rewrite the flagged passages directly** instead of word-swapping one phrase at a time. Leave strong, clear human sentences untouched.
-3. **Self-check the output:** Verify no facts, numbers, citations, or constraints were dropped, and scan once more for the tells that most often survive a rewrite (not-X-but-Y contrasts, mic-drop closers, forced triads, em-dash clusters, and bold-colon lists).
+3. **Done when** every fact, number, citation, and constraint from the draft is still present, and none of the tells that most often survive a rewrite remain: not-X-but-Y contrasts, mic-drop closers, forced triads, em-dash clusters, and bold-colon lists.
 
 ## Gotchas
 

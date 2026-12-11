@@ -1,6 +1,6 @@
 ---
 name: architecture-scan
-description: Audits a codebase or subsystem for module boundaries, coupling, state ownership, dead code, and domain model drift, and recommends the smallest design fix. Use for architecture audits, boundary/coupling scans, domain modeling, or planning structural changes. Not for PR diffs (code-review) or implementing refactors.
+description: Architecture audit for a codebase or subsystem. Use when checking module boundaries, coupling, state ownership, dead code, or domain drift, or planning structural changes. Not for PR diffs (code-review) or implementing refactors.
 ---
 
 # Architecture Scan
@@ -45,6 +45,8 @@ Inspect read-only first, ground every finding in code and dependency evidence, a
 ## Prioritized next steps
 ## Documentation proposals <!-- only resolved glossary terms or 3-criteria ADRs -->
 ```
+
+Omit empty template sections for small subsystem scans.
 
 ## Gotchas
 

@@ -1,11 +1,11 @@
 ---
 name: research
-description: Investigates technical, product, or operational questions using primary sources (code, live metrics, and canonical docs) and writes a concise, cited markdown note with a confidence rating and optional client-safe summary. Use when the user asks to research, investigate, verify how something actually behaves, check how often something happens, or dig into a question that needs an evidence-backed writeup. Do not use for implementing code changes, drafting PRDs/TDDs/launch plans, composing standalone emails, or trivial one-line lookups that need no saved note.
+description: Primary-source investigation for technical, product, or operational questions. Use when asked to research, verify how a system behaves, check how often something happens, or write an evidence-backed note. Not for code edits, PRDs/TDDs, standalone emails, or one-line lookups.
 ---
 
 # Research
 
-Investigate the question using primary sources and save one concise, cited markdown file. Every factual claim must trace back to the source that owns it—never write a secondary summary of someone else's summary.
+Investigate the question using primary sources. Every factual claim must trace back to the source that owns it—never write a secondary summary of someone else's summary.
 
 ## Source hierarchy
 
@@ -27,16 +27,15 @@ If a secondary source (a Slack thread, ticket, wiki page, or earlier note) point
    - `High`: verified directly against the owning primary source(s) with no material gaps.
    - `Medium`: primary source checked with minor caveats (e.g., partial time window, environment difference, or unverified edge path).
    - `Low`: primary source unavailable or inconclusive; relying on partial evidence or secondary sources.
-5. **Write the markdown note.** Save a single file using the output location and template below. Keep it concise—link to primary sources instead of reproducing them.
-6. **Report back.** Reply in chat with the direct answer, confidence level, and the full path to the saved file.
+5. **Deliver the answer.** Reply directly in chat by default with the direct answer, confidence level and basis, and cited findings. Save a markdown note only when asked or when the repo already has a `research/` or `notes/` directory—link to primary sources instead of reproducing them.
 
 ## Output location
 
-Resolve the save path in this order:
+When saving a file, resolve the path in this order:
 
 1. Exact path or directory specified by the user.
 2. Existing `research/` directory, then existing `notes/` directory, in the current working directory or repository root.
-3. Default: `./research/<topic-slug>.md` (create `./research/` if needed).
+3. Only if explicitly asked to save with no directory given: `./research/<topic-slug>.md`.
 
 Use a short, lowercase, hyphenated `<topic-slug>` that names the subject (for example `webhook-retry-backoff.md`).
 

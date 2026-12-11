@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: Builds a reusable project-local verification skill so future agents can test a feature end-to-end like a real user or verify a high-risk invariant with fresh evidence. Use when setting up feature QA playbooks or formal/property checks for a repo. Not for code diffs (code-review), architecture audits (architecture-scan), or one-off tests.
+description: Project-local verification skill builder. Use when setting up a reusable feature QA playbook or property/invariant check harness for a repo. Not for reviewing diffs (code-review), architecture audits (architecture-scan), or one-off tests.
 ---
 
 # Create Verification Skill

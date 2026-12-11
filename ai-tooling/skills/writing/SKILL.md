@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Drafts and edits human-facing writing—technical docs, RFCs, product specs, proposals, presentations, runbooks, PR descriptions, commit messages, emails, chat messages, and status updates. Use when writing or revising prose for humans to make it direct, accurate, structured, and free of filler. Do not use for dedicated AI-slop audits or de-AI passes (use unslop), agent-consumed docs like SKILL.md or AGENTS.md, or product UI copy.
+description: Human-facing prose drafting and editing. Use when writing or revising docs, RFCs, specs, runbooks, PR descriptions, commit messages, emails, chat messages, or status updates. Not for AI-slop cleanup (unslop), agent docs (writing-for-agents), or product UI copy.
 ---
 
 Write clear, direct, fact-preserving prose for human readers. Match structure and density to the format rather than applying one rigid template.

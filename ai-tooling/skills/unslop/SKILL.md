@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Audits or edits existing prose to remove AI-generated writing patterns ("slop") while preserving facts, voice, and literal formatting. Use when asked to unslop, humanize, de-AI, strip AI tells, make a draft sound less like an LLM, or check whether text reads as AI-written. Do not use for drafting new technical docs, PRs, or emails from scratch (use writing), authoring SKILL.md or AGENTS.md files, or rewriting product UI copy.
+description: AI-slop cleanup for existing prose. Use when asked to unslop, humanize, strip AI tells, or check if a draft reads as AI-written. Not for drafting from scratch (writing), agent docs (writing-for-agents), or product UI copy.
 ---
 
 Remove AI-generated writing patterns from an existing draft without changing its facts or flattening the author's voice.

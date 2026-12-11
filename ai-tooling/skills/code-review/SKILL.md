@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Reviews a Git diff, branch, or PR against requirements, repo standards, correctness, security, and maintainability, returning verified findings by axis. Use when asked to review code, a PR, or a commit range. Not for implementing fixes, whole-repo audits (architecture-scan), or creating verification skills (create-verification-skill).
+description: Code review for a PR, branch, commit range, or local diff. Use when asked to review or check code changes. Not for implementing fixes, whole-repo audits (architecture-scan), or verification skills (create-verification-skill).
 ---
 
 # Code Review
@@ -39,7 +39,7 @@ Keep **severity** (impact) separate from **confidence** (evidence):
 ## Requirements & Correctness
 - **[<severity> | <confidence>] <title>** — `<path:line>`
   <Evidence and concrete impact.>
-  **Fix:** <smallest change; if repeatable, recommend prevention in order: structure/boundary -> types/lint -> regression test proven to fail on old code -> skill or rule last>
+  **Fix:** <smallest change; for repeatable defects, add prevention from step 6>
 
 ## Security <!-- omit if not applicable -->
 ## Reliability & Tests
@@ -49,7 +49,7 @@ Keep **severity** (impact) separate from **confidence** (evidence):
 - Requirements & Correctness / Security / Reliability & Tests / Standards & Design: <counts and worst issue per axis>
 ```
 
-Write `None.` for any axis with no verified findings rather than inventing nits.
+For small diffs with 0–2 findings, report them directly without empty template sections; for full multi-axis reviews, write `None.` for any axis with no verified findings rather than inventing nits.
 
 ## Gotchas
 

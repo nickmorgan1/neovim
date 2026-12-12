@@ -34,6 +34,8 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
+"$ROOT/validate-skills.sh"
+
 copied=0
 updated=0
 removed=0

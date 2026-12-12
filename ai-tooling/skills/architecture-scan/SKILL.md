@@ -1,6 +1,7 @@
 ---
 name: architecture-scan
-description: Architecture audit for a codebase or subsystem. Use when checking module boundaries, coupling, state ownership, dead code, or domain drift, or planning structural changes. Not for PR diffs (code-review) or implementing refactors.
+description: Read-only architecture audit for a codebase or subsystem (boundaries, coupling, state ownership, dead code, domain drift).
+disable-model-invocation: true
 ---
 
 # Architecture Scan
@@ -9,12 +10,12 @@ Inspect read-only first, ground every finding in code and dependency evidence, a
 
 ## Workflow
 
-1. **Bound the scope.** Identify languages, entry points, module layout, dependency manifests, and existing architecture docs, glossaries, or ADRs. Confirm the target subsystem before scanning a large repo.
+1. **Bound the scope.** Identify languages, entry points, module layout, dependency manifests, and existing architecture docs, glossaries, or ADRs. When no target subsystem is named, inspect recent `git log --oneline` churn first so the audit weights active hotspots over cold code; confirm scope before scanning a large repo.
 2. **Map the system.** Trace key execution and data flows: module responsibilities, dependency direction, state ownership, persistence boundaries, and external interfaces. Separate observed facts from inferred intent.
 3. **Check structural health.** Look for concrete friction and run static dependency/import checks when available (noting blind spots like dynamic imports or reflection):
    - Multiple owners for the same state, or multiple paths for the same operation.
    - Wide interfaces exposing internals, dependency cycles, or inverted layers.
-   - Duplicated policy, oversized central modules, or concentrated change surface.
+   - Shallow pass-through modules (apply the **deletion test** from `codebase-design`: if deleting a module makes complexity vanish rather than scatter across callers, it is not earning its keep), duplicated policy, oversized central modules, or concentrated change surface.
    - Dead code, unused exports, and legacy APIs that future agents will copy.
 4. **Check the domain model.** Read any existing `GLOSSARY.md` / `GLOSSARY-MAP.md` first:
    - Flag overloaded or conflicting terms instead of silently renaming them.
@@ -22,7 +23,7 @@ Inspect read-only first, ground every finding in code and dependency evidence, a
    - Trace where each invariant is enforced, whether callers can bypass it, and whether it can move from runtime checks/comments into types or constructors.
 5. **Prioritize by change impact.** Cite exact paths, symbols, or dependency edges with impact and confidence; rank by engineering risk, not abstract purity.
 6. **Recommend the smallest useful fix.** Prefer narrower interfaces, clearer state owners, or dead-code removal over adding layers, DDD ceremony, or new services. Prefer deterministic enforcement (type constraint, lint rule, import-boundary check) over prose rules in `AGENTS.md`. For substantial or contested changes, sketch **two** distinct shapes (types, signatures, boundaries) and explain why one wins.
-7. **Propose durable docs selectively.** Update a glossary only for resolved domain terms (no implementation details). Propose an ADR only when all three hold: hard to reverse, surprising without context, and a real trade-off. Never create empty files.
+7. **Propose durable docs selectively.** Update a glossary only for resolved domain terms (no implementation details). Propose an ADR only when all three hold: hard to reverse, surprising without context, and a real trade-off. Never create empty files. Done when every finding cites concrete paths/edges, prioritizes by change impact, and names the smallest fix.
 
 ## Output template
 

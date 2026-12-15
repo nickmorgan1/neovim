@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Inspect read-only first, ground every finding in code and dependency evidence, and recommend the smallest design change that resolves real friction. Treat architectural rules as heuristics, not laws. An audit request never authorizes refactoring code.
 
+When the host supports subagents, run the scan in a fresh read-only subagent so exploration stays out of the main context and findings are not biased by prior session edits.
+
 ## Workflow
 
 1. **Bound the scope.** Identify languages, entry points, module layout, dependency manifests, and existing architecture docs, glossaries, or ADRs. When no target subsystem is named, inspect recent `git log --oneline` churn first so the audit weights active hotspots over cold code; confirm scope before scanning a large repo.

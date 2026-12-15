@@ -10,6 +10,8 @@ Find what a change breaks somewhere else before it ships. Companion to `how` (wh
 
 Listing callers is not the job—grep does that in a second. The job is the breakage grep will not show you.
 
+When the host supports subagents and this session authored the change, run the analysis in a fresh-context subagent so author assumptions do not hide breakage.
+
 ## Proof ladder
 
 A blast-radius writeup that sounds right is worthless on its own. For each fact the change's safety depends on, push it as far down this list as is cheap and state where it stopped:

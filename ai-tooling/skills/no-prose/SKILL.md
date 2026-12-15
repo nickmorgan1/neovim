@@ -7,6 +7,8 @@ description: Audits agent-facing prose (AGENTS.md, CLAUDE.md, rules, skills, and
 
 Always-on instructions cost context tokens on every turn and fail silently when ignored. Replace enforceable agent-facing prose with deterministic checks and keep only concise judgment calls checks cannot catch.
 
+When the host supports subagents and this session authored the docs—or when auditing multiple files—run the audit in a fresh-context subagent.
+
 ## Enforcement hierarchy
 
 Move each claim as far up this ladder as the repo's toolchain allows:
